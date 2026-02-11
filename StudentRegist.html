@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration Form</title>
+    <style>
+        .error-msg {
+            display: block;
+            margin-top: 4px;
+            font-size: 0.85em;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Student Registration Form</h1>
+
+<form id="registrationForm">
+    <p>
+        <label for="fullName">Full Name:</label><br>
+        <input type="text" id="fullName" name="fullName" placeholder="Enter student's full name">
+        <small class="error-msg" id="err-fullName" style="color: red;"></small>
+    </p>
+
+    <p>
+        <label id="GenderValue">Gender:</label><br>
+        <input type="radio" name="gender" value="Male"> Male
+        <input type="radio" name="gender" value="Female"> Female
+        <small class="error-msg" id="err-gender" style="color: red;"></small>
+    </p>
+
+    <p>
+        <label id="SchoolLevel">School Level:</label><br>
+        <input type="radio" name="schoolLevel" value="Kindergarten"> Kindergarten
+        <input type="radio" name="schoolLevel" value="Elementary"> Elementary
+        <input type="radio" name="schoolLevel" value="Junior High"> Junior High
+        <input type="radio" name="schoolLevel" value="Senior High"> Senior High
+        <small class="error-msg" id="err-schoolLevel" style="color: red;"></small>
+    </p>
+
+    <p>
+        <label for="schoolName">School Name:</label><br>
+        <input type="text" id="schoolName" name="schoolName" placeholder="Enter current school name">
+        <small class="error-msg" id="err-schoolName" style="color: red;"></small>
+    </p>
+
+    <p>
+        <label for="address">Full Address:</label><br>
+        <textarea id="address" name="address" placeholder="Enter complete home address"></textarea>
+        <small class="error-msg" id="err-address" style="color: red;"></small>
+    </p>
+
+    <p>
+        <label for="parentName">Parent's Name:</label><br>
+        <input type="text" id="parentName" name="parentName" placeholder="Enter parent's full name">
+        <small class="error-msg" id="err-parentName" style="color: red;"></small>
+    </p>
+
+    <p>
+        <label for="phoneNumber">Phone Number:</label><br>
+        <input type="number" id="phoneNumber" name="phoneNumber" placeholder="e.g. 081234567890">
+        <small class="error-msg" id="err-phoneNumber" style="color: red;"></small>
+    </p>
+
+    <p>
+        <label for="schedule">Tutoring Schedule:</label><br>
+        <input type="time" id="schedule" name="schedule">
+        <small class="error-msg" id="err-schedule" style="color: red;"></small>
+    </p>
+
+    <p>
+        <label id="TutoringSchedule">Select Tutoring Program:</label><br>
+        <input type="checkbox" class="program" value="Mathematics"> Mathematics
+        <input type="checkbox" class="program" value="English"> English
+        <input type="checkbox" class="program" value="Dance"> Traditional Dance
+        <input type="checkbox" class="program" value="School Subject"> School Subjects
+        <small class="error-msg" id="err-program" style="color: red;"></small>
+    </p>
+
+    <p>
+        <button type="submit">Submit</button>
+        <button type="reset">Cancel</button>
+    </p>
+
+    <p id="feedback"></p>
+</form>
+
+
+
+<script>
+    const registrationForm = document.getElementById('registrationForm');
+    const feedback = document.getElementById('feedback');
+
+    registrationForm.addEventListener('submit', function(event) {
+        event.preventDefault();
+
+        
+        const allErrors = document.querySelectorAll('.error-msg');
+        allErrors.forEach(msg => msg.innerText = '');
+        feedback.innerText = '';
+
+        let isValid = true;
+
+      
+        const fullName = document.getElementById('fullName').value.trim();
+        const parentName = document.getElementById('parentName').value.trim();
+        const schoolName = document.getElementById('schoolName').value.trim();
+        const addressValue = document.getElementById('address').value.trim();
+        const phoneNumber = document.getElementById('phoneNumber').value.trim();
+        const schedule = document.getElementById('schedule').value;
+        
+        const genderSelected = document.querySelector('input[name="gender"]:checked');
+        const schoolLevelSelected = document.querySelector('input[name="schoolLevel"]:checked');
+        const programsSelected = document.querySelectorAll('.program:checked');
+
+       
+        if (fullName === '') {
+            document.getElementById('err-fullName').innerText = 'Full Name cannot be empty.';
+            isValid = false;
+        }
+
+        if (!genderSelected) {
+            document.getElementById('err-gender').innerText = 'Please select gender.';
+            isValid = false;
+        }
+
+        if (!schoolLevelSelected) {
+            document.getElementById('err-schoolLevel').innerText = 'Please select school level.';
+            isValid = false;
+        }
+
+        if (schoolName === '') {
+            document.getElementById('err-schoolName').innerText = 'School Name cannot be empty.';
+            isValid = false;
+        }
+
+        if (addressValue === '') {
+            document.getElementById('err-address').innerText = 'Address cannot be empty.';
+            isValid = false;
+        }
+
+        if (parentName === '') {
+            document.getElementById('err-parentName').innerText = "Parent's Name cannot be empty.";
+            isValid = false;
+        }
+
+        if (phoneNumber === '') {
+            document.getElementById('err-phoneNumber').innerText = 'Phone Number cannot be empty.';
+            isValid = false;
+        }
+
+        if (schedule === '') {
+            document.getElementById('err-schedule').innerText = 'Please select a tutoring schedule.';
+            isValid = false;
+        }
+
+        if (programsSelected.length === 0) {
+            document.getElementById('err-program').innerText = 'Please select at least one tutoring program.';
+            isValid = false;
+        }
+
+        
+        if (isValid) {
+            feedback.innerText = 'Registration completed successfully!';
+            feedback.style.color = 'green';
+         
+        } else {
+            feedback.innerText = 'Please fix the errors above.';
+            feedback.style.color = 'red';
+        }
+    });
+
+    registrationForm.addEventListener('reset', () => {
+        const allErrors = document.querySelectorAll('.error-msg');
+        allErrors.forEach(msg => msg.innerText = '');
+        feedback.innerText = '';
+    });
+</script>
+
+</body>
+</html>
